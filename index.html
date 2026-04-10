@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Origen — Café Artesanal de Colombia</title>
+<meta name="description" content="Café artesanal de fincas colombianas en Nariño, Huila y Cauca. Trazabilidad total, notas de cata únicas y comercio justo directo al consumidor.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:       #F5F0E8;
+  --cream-dark:  #EDE6D6;
+  --cream-deep:  #E0D5C0;
+  --brown:       #3D2B1F;
+  --brown-mid:   #6B4226;
+  --brown-light: #A0714F;
+  --amber:       #C8832A;
+  --amber-light: #E8A94A;
+  --sage:        #6B7B5E;
+  --sage-light:  #8E9E7F;
+  --ink:         #1A1208;
+  --white:       #FDFAF5;
+  --border:      rgba(61,43,31,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.75;overflow-x:hidden}
+
+/* ── NAVBAR ── */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 2.5rem;
+  background:rgba(253,250,245,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+.navbar.scrolled{box-shadow:0 4px 24px rgba(61,43,31,0.08)}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;font-weight:700;
+  color:var(--brown);letter-spacing:.02em;
+}
+.logo span{color:var(--amber);font-style:italic}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-size:13px;font-weight:500;letter-spacing:.04em;
+  color:var(--brown-light);text-decoration:none;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--brown)}
+.nav-cta{
+  background:var(--brown);color:var(--cream);
+  font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  padding:.55rem 1.2rem;border-radius:4px;text-decoration:none;
+  transition:background .2s;
+}
+.nav-cta:hover{background:var(--brown-mid)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:.3rem}
+.hamburger span{width:22px;height:2px;background:var(--brown);border-radius:2px;transition:all .3s}
+.mobile-menu{
+  display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+  background:var(--white);z-index:300;flex-direction:column;
+  align-items:center;justify-content:center;gap:2rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:'Playfair Display',serif;font-size:1.8rem;
+  color:var(--brown);text-decoration:none;
+}
+.mobile-close{position:absolute;top:1.5rem;right:2rem;font-size:1.5rem;cursor:pointer;color:var(--brown);background:none;border:none}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  background:var(--brown);
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding:6rem 2.5rem 4rem;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 75% 40%, rgba(200,131,42,0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 80%, rgba(107,66,38,0.4) 0%, transparent 50%);
+}
+.hero-grain{
+  position:absolute;inset:0;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+.hero-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+  position:relative;z-index:1;width:100%;
+}
+.hero-eyebrow{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--amber-light);margin-bottom:1.2rem;font-weight:500;
+  display:flex;align-items:center;gap:.7rem;
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--amber)}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.4rem,5vw,4rem);
+  font-weight:600;line-height:1.1;
+  color:var(--white);margin-bottom:1.4rem;
+}
+.hero h1 em{color:var(--amber-light);font-style:italic}
+.hero p{
+  font-size:15px;color:rgba(245,240,232,0.72);
+  max-width:420px;margin-bottom:2.2rem;font-weight:300;line-height:1.8;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--amber);color:var(--white);
+  font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  padding:.8rem 1.8rem;border-radius:4px;text-decoration:none;
+  transition:background .2s,transform .15s;display:inline-block;
+}
+.btn-primary:hover{background:var(--amber-light);transform:translateY(-1px)}
+.btn-outline{
+  border:1px solid rgba(245,240,232,0.3);color:rgba(245,240,232,0.85);
+  font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  padding:.8rem 1.8rem;border-radius:4px;text-decoration:none;
+  transition:border-color .2s,color .2s;display:inline-block;
+}
+.btn-outline:hover{border-color:rgba(245,240,232,0.7);color:var(--white)}
+.hero-visual{
+  display:flex;flex-direction:column;gap:1rem;
+  align-items:flex-end;
+}
+.hero-card{
+  background:rgba(245,240,232,0.07);
+  border:1px solid rgba(245,240,232,0.12);
+  border-radius:12px;padding:1.2rem 1.4rem;width:260px;
+  backdrop-filter:blur(8px);
+}
+.hero-card .label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-light);margin-bottom:.4rem}
+.hero-card .val{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--white);line-height:1.1}
+.hero-card .sub{font-size:12px;color:rgba(245,240,232,0.5);margin-top:.2rem}
+.hero-stats{display:flex;gap:2.5rem;margin-top:1.5rem}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:600;color:var(--amber-light)}
+.stat-label{font-size:11px;color:rgba(245,240,232,0.5);text-transform:uppercase;letter-spacing:.08em}
+
+/* ── SECTIONS ── */
+section{padding:5rem 2.5rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:.7rem;font-weight:500;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:600;
+  color:var(--brown);margin-bottom:1rem;line-height:1.2;
+}
+.section-sub{font-size:15px;color:var(--brown-light);max-width:520px;font-weight:300;margin-bottom:3rem}
+
+/* ── ORIGEN STRIP ── */
+.origen-strip{
+  background:var(--cream-dark);
+  padding:1.5rem 2.5rem;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.origen-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;justify-content:space-around;flex-wrap:wrap;gap:1.5rem;
+  text-align:center;
+}
+.origen-item .o-num{
+  font-family:'Playfair Display',serif;font-size:1.8rem;
+  color:var(--brown);font-weight:600;
+}
+.origen-item .o-label{font-size:11px;color:var(--brown-light);letter-spacing:.06em;text-transform:uppercase}
+
+/* ── PRODUCTOS ── */
+#productos{background:var(--white)}
+.products-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.5rem;
+}
+.product-card{
+  border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;background:var(--white);
+  transition:transform .25s,box-shadow .25s;cursor:pointer;
+}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(61,43,31,0.1)}
+.product-img{
+  height:220px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:5rem;position:relative;
+}
+.product-img.nariño  {background:linear-gradient(135deg,#EDE6D6 0%,#D4C9A8 100%)}
+.product-img.huila   {background:linear-gradient(135deg,#E8DDD0 0%,#C9B89A 100%)}
+.product-img.cauca   {background:linear-gradient(135deg,#E0D5C5 0%,#BFA882 100%)}
+.product-badge{
+  position:absolute;top:.9rem;left:.9rem;
+  background:var(--amber);color:var(--white);
+  font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 10px;border-radius:20px;
+}
+.product-body{padding:1.3rem 1.5rem 1.5rem}
+.product-region{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:.35rem}
+.product-name{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--brown);margin-bottom:.5rem}
+.product-desc{font-size:13px;color:var(--brown-light);line-height:1.6;margin-bottom:1rem}
+.product-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.ptag{
+  font-size:11px;padding:3px 10px;border-radius:20px;
+  background:var(--cream-dark);color:var(--brown-mid);
+}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--brown)}
+.product-price span{font-size:13px;font-family:'DM Sans',sans-serif;color:var(--brown-light);font-weight:300}
+.btn-cart{
+  background:var(--brown);color:var(--cream);
+  font-size:12px;font-weight:500;letter-spacing:.05em;
+  padding:.5rem 1.1rem;border-radius:6px;border:none;cursor:pointer;
+  transition:background .2s,transform .15s;
+}
+.btn-cart:hover{background:var(--brown-mid);transform:scale(1.03)}
+
+/* ── PROCESO ── */
+#proceso{background:var(--cream)}
+.proceso-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.2rem;
+}
+.proceso-step{
+  background:var(--white);border:1px solid var(--border);border-radius:12px;
+  padding:1.5rem;position:relative;overflow:hidden;
+}
+.proceso-step::before{
+  content:attr(data-num);
+  position:absolute;top:.8rem;right:1rem;
+  font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;
+  color:var(--cream-dark);line-height:1;
+}
+.proceso-icon{font-size:1.6rem;margin-bottom:.7rem}
+.proceso-name{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--brown);margin-bottom:.5rem}
+.proceso-desc{font-size:13px;color:var(--brown-light);line-height:1.6}
+
+/* ── FINCAS ── */
+#fincas{background:var(--brown);color:var(--cream)}
+#fincas .section-title{color:var(--white)}
+#fincas .section-sub{color:rgba(245,240,232,0.6)}
+.fincas-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.2rem;
+}
+.finca-card{
+  background:rgba(245,240,232,0.06);
+  border:1px solid rgba(245,240,232,0.1);
+  border-radius:14px;padding:1.8rem;
+  transition:background .25s;
+}
+.finca-card:hover{background:rgba(245,240,232,0.1)}
+.finca-loc{
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--amber-light);margin-bottom:.5rem;
+}
+.finca-name{
+  font-family:'Playfair Display',serif;font-size:1.3rem;
+  color:var(--white);margin-bottom:.7rem;
+}
+.finca-desc{font-size:13.5px;color:rgba(245,240,232,0.65);line-height:1.7;margin-bottom:1.2rem}
+.finca-data{display:flex;gap:1.5rem;flex-wrap:wrap}
+.finca-datum .fd-val{font-family:'Playfair Display',serif;font-size:1rem;color:var(--amber-light)}
+.finca-datum .fd-key{font-size:10.5px;color:rgba(245,240,232,0.4);text-transform:uppercase;letter-spacing:.07em}
+
+/* ── SUSCRIPCIÓN ── */
+#suscripcion{background:var(--cream-dark)}
+.plans-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.2rem;margin-top:2.5rem;
+}
+.plan-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:14px;padding:2rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.plan-card:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(61,43,31,0.1)}
+.plan-card.featured{
+  border:2px solid var(--amber);
+  background:var(--brown);
+}
+.plan-card.featured .plan-name{color:var(--amber-light)}
+.plan-card.featured .plan-price{color:var(--white)}
+.plan-card.featured .plan-sub{color:rgba(245,240,232,0.55)}
+.plan-card.featured .plan-feature{color:rgba(245,240,232,0.75)}
+.plan-card.featured .plan-feature::before{color:var(--amber-light)}
+.plan-popular{
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--amber);color:var(--white);
+  padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:.8rem;
+}
+.plan-name{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--brown);margin-bottom:.5rem}
+.plan-price{
+  font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:600;
+  color:var(--brown);line-height:1;margin-bottom:.2rem;
+}
+.plan-sub{font-size:12px;color:var(--brown-light);margin-bottom:1.5rem}
+.plan-features{list-style:none;margin-bottom:1.8rem}
+.plan-feature{
+  font-size:13.5px;color:var(--brown-mid);
+  padding:.35rem 0;display:flex;align-items:center;gap:.6rem;
+}
+.plan-feature::before{content:'✓';color:var(--sage);font-weight:500;font-size:12px}
+.btn-plan{
+  width:100%;padding:.75rem;border-radius:8px;
+  font-size:13px;font-weight:500;letter-spacing:.05em;
+  cursor:pointer;border:none;transition:all .2s;
+}
+.btn-plan.light{background:var(--brown);color:var(--cream)}
+.btn-plan.light:hover{background:var(--brown-mid)}
+.btn-plan.dark{background:var(--amber);color:var(--white)}
+.btn-plan.dark:hover{background:var(--amber-light)}
+
+/* ── TESTIMONIOS ── */
+#testimonios{background:var(--white)}
+.test-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.2rem;
+}
+.test-card{
+  border:1px solid var(--border);border-radius:12px;
+  padding:1.6rem;background:var(--cream);
+}
+.test-stars{color:var(--amber);font-size:13px;margin-bottom:.8rem;letter-spacing:.1em}
+.test-quote{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1rem;color:var(--brown);line-height:1.6;margin-bottom:1rem;
+}
+.test-author{font-size:12.5px;color:var(--brown-light)}
+.test-author strong{color:var(--brown);font-weight:500}
+
+/* ── CONTACTO ── */
+#contacto{background:var(--cream-dark)}
+.contact-wrap{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;
+  align-items:start;
+}
+.contact-info h3{
+  font-family:'Playfair Display',serif;font-size:1.5rem;
+  color:var(--brown);margin-bottom:.8rem;
+}
+.contact-info p{font-size:14px;color:var(--brown-light);margin-bottom:1.5rem}
+.contact-detail{display:flex;flex-direction:column;gap:.8rem;margin-bottom:2rem}
+.cd-item{display:flex;gap:.8rem;align-items:flex-start}
+.cd-icon{font-size:1rem;margin-top:.1rem}
+.cd-text{font-size:13.5px;color:var(--brown-mid);line-height:1.5}
+.contact-form{display:flex;flex-direction:column;gap:.9rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.form-group{display:flex;flex-direction:column;gap:.3rem}
+.form-group label{font-size:11.5px;letter-spacing:.05em;color:var(--brown-mid);font-weight:500}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  font-family:'DM Sans',sans-serif;font-size:14px;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:8px;padding:.7rem .9rem;color:var(--brown);
+  outline:none;transition:border-color .2s;
+  -webkit-appearance:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--amber)}
+.form-group textarea{resize:vertical;min-height:100px}
+.btn-submit{
+  background:var(--brown);color:var(--cream);
+  border:none;border-radius:8px;padding:.85rem;
+  font-size:13px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;
+  cursor:pointer;transition:background .2s;
+}
+.btn-submit:hover{background:var(--brown-mid)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);color:rgba(245,240,232,0.5);
+  padding:3.5rem 2.5rem 2rem;
+}
+.footer-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+  padding-bottom:2.5rem;border-bottom:1px solid rgba(245,240,232,0.08);
+}
+.footer-brand .logo{color:var(--cream);font-size:1.4rem;display:block;margin-bottom:.8rem}
+.footer-brand p{font-size:13px;line-height:1.7;color:rgba(245,240,232,0.45);max-width:240px}
+.footer-col h4{
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--amber-light);margin-bottom:1rem;font-weight:500;
+}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:.5rem}
+.footer-col a{
+  font-size:13px;color:rgba(245,240,232,0.45);
+  text-decoration:none;transition:color .2s;
+}
+.footer-col a:hover{color:rgba(245,240,232,0.85)}
+.footer-bottom{
+  max-width:1100px;margin:2rem auto 0;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  font-size:12px;
+}
+
+/* ── CART TOAST ── */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;
+  background:var(--brown);color:var(--cream);
+  padding:.85rem 1.4rem;border-radius:10px;font-size:13.5px;
+  transform:translateY(80px);opacity:0;
+  transition:all .3s ease;z-index:999;
+  box-shadow:0 8px 32px rgba(0,0,0,0.2);
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── RESPONSIVE ── */
+@media(max-width:800px){
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem}
+  .hero-visual{display:none}
+  .contact-wrap{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:500px){
+  .navbar{padding:.8rem 1.2rem}
+  section{padding:3.5rem 1.2rem}
+  .footer-inner{grid-template-columns:1fr}
+  .hero{padding:5rem 1.2rem 3rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<header class="navbar" id="navbar">
+  <div class="logo">Café <span>Origen</span></div>
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#proceso">Nuestro proceso</a></li>
+    <li><a href="#fincas">Fincas</a></li>
+    <li><a href="#suscripcion">Suscripción</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#suscripcion" class="nav-cta">Suscribirse</a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#productos" onclick="toggleMenu()">Productos</a>
+  <a href="#proceso" onclick="toggleMenu()">Proceso</a>
+  <a href="#fincas" onclick="toggleMenu()">Fincas</a>
+  <a href="#suscripcion" onclick="toggleMenu()">Suscripción</a>
+  <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">Colombia · De la finca a tu taza</p>
+      <h1>Café que cuenta<br>su <em>historia</em></h1>
+      <p>Cada sorbo conecta con la finca, el productor y el territorio. Café artesanal de Nariño, Huila y Cauca con trazabilidad total y comercio justo.</p>
+      <div class="hero-btns">
+        <a href="#productos" class="btn-primary">Explorar cafés</a>
+        <a href="#fincas" class="btn-outline">Conocer las fincas</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Fincas aliadas</div>
+        </div>
+        <div>
+          <div class="stat-num">6</div>
+          <div class="stat-label">Variedades</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Trazable</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="label">Lote actual</div>
+        <div class="val">Geisha Nariño</div>
+        <div class="sub">Finca El Paraíso · Cosecha 2025</div>
+      </div>
+      <div class="hero-card" style="margin-right:2rem">
+        <div class="label">Notas de cata</div>
+        <div class="val" style="font-size:1rem;line-height:1.5">Maracuyá · Mandarina<br>Caramelo · Jazmín</div>
+      </div>
+      <div class="hero-card" style="margin-right:4rem">
+        <div class="label">Altitud promedio</div>
+        <div class="val">1.850 <span style="font-size:.9rem;font-family:'DM Sans',sans-serif;color:rgba(245,240,232,0.5)">msnm</span></div>
+        <div class="sub">Proceso lavado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STRIP ── -->
+<div class="origen-strip">
+  <div class="origen-inner">
+    <div class="origen-item">
+      <div class="o-num">Nariño</div>
+      <div class="o-label">1.700 – 2.100 msnm</div>
+    </div>
+    <div class="origen-item">
+      <div class="o-num">Huila</div>
+      <div class="o-label">1.500 – 1.900 msnm</div>
+    </div>
+    <div class="origen-item">
+      <div class="o-num">Cauca</div>
+      <div class="o-label">1.600 – 2.000 msnm</div>
+    </div>
+    <div class="origen-item">
+      <div class="o-num">Comercio Justo</div>
+      <div class="o-label">Precio directo al productor</div>
+    </div>
+    <div class="origen-item">
+      <div class="o-num">Sin intermediarios</div>
+      <div class="o-label">De la finca a tu puerta</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PRODUCTOS ── -->
+<section id="productos">
+  <div class="section-inner">
+    <p class="section-label">Nuestra selección</p>
+    <h2 class="section-title">Cafés de especialidad</h2>
+    <p class="section-sub">Cada lote es único. Seleccionamos los mejores granos de cada cosecha y los ponemos directamente en tu taza.</p>
+    <div class="products-grid">
+
+      <div class="product-card" onclick="addCart('Geisha Nariño')">
+        <div class="product-img nariño">
+          ☕
+          <span class="product-badge">Nuevo lote</span>
+        </div>
+        <div class="product-body">
+          <p class="product-region">Nariño · La Unión</p>
+          <h3 class="product-name">Geisha Nariño</h3>
+          <p class="product-desc">Variedad Geisha cultivada a 1.950 msnm. Proceso lavado con fermentación anaeróbica de 48 horas. Perfil excepcional y complejo.</p>
+          <div class="product-tags">
+            <span class="ptag">Maracuyá</span>
+            <span class="ptag">Jazmín</span>
+            <span class="ptag">Mandarina</span>
+            <span class="ptag">Honey</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">$38.000 <span>/ 250g</span></div>
+            <button class="btn-cart">+ Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addCart('Caturra Huila')">
+        <div class="product-img huila">
+          ☕
+          <span class="product-badge">Favorito</span>
+        </div>
+        <div class="product-body">
+          <p class="product-region">Huila · Pitalito</p>
+          <h3 class="product-name">Caturra Huila</h3>
+          <p class="product-desc">Caturra de finca familiar en Pitalito. Proceso natural con secado en cama africana. Cuerpo achocolatado y dulzura excepcional.</p>
+          <div class="product-tags">
+            <span class="ptag">Chocolate</span>
+            <span class="ptag">Caramelo</span>
+            <span class="ptag">Uva pasa</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">$28.000 <span>/ 250g</span></div>
+            <button class="btn-cart">+ Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addCart('Castillo Cauca')">
+        <div class="product-img cauca">
+          ☕
+        </div>
+        <div class="product-body">
+          <p class="product-region">Cauca · Popayán</p>
+          <h3 class="product-name">Castillo Cauca</h3>
+          <p class="product-desc">Variedad Castillo de las faldas del volcán Puracé. Proceso semilávado. Acidez brillante con notas de frutos rojos y panela.</p>
+          <div class="product-tags">
+            <span class="ptag">Frambuesa</span>
+            <span class="ptag">Panela</span>
+            <span class="ptag">Ciruela</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">$24.000 <span>/ 250g</span></div>
+            <button class="btn-cart">+ Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addCart('Blend Origen')">
+        <div class="product-img nariño" style="background:linear-gradient(135deg,#D4C9A8 0%,#C0A87A 100%)">
+          ☕
+          <span class="product-badge">Blend exclusivo</span>
+        </div>
+        <div class="product-body">
+          <p class="product-region">Nariño · Huila · Cauca</p>
+          <h3 class="product-name">Blend Origen</h3>
+          <p class="product-desc">Nuestra mezcla insignia. Combinación equilibrada de los tres territorios para un perfil redondo, accesible y lleno de carácter regional.</p>
+          <div class="product-tags">
+            <span class="ptag">Nuez</span>
+            <span class="ptag">Miel</span>
+            <span class="ptag">Cítrico suave</span>
+            <span class="ptag">Almendra</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">$22.000 <span>/ 250g</span></div>
+            <button class="btn-cart">+ Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addCart('Pink Bourbon Nariño')">
+        <div class="product-img huila" style="background:linear-gradient(135deg,#F0DDD5 0%,#D4A898 100%)">
+          ☕
+          <span class="product-badge">Edición limitada</span>
+        </div>
+        <div class="product-body">
+          <p class="product-region">Nariño · Buesaco</p>
+          <h3 class="product-name">Pink Bourbon</h3>
+          <p class="product-desc">Variedad Pink Bourbon de microclima único en Buesaco. Fermentación aeróbica de 72 horas. Intenso, floral y absolutamente memorable.</p>
+          <div class="product-tags">
+            <span class="ptag">Rosa</span>
+            <span class="ptag">Fresa</span>
+            <span class="ptag">Vino tinto</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">$45.000 <span>/ 250g</span></div>
+            <button class="btn-cart">+ Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addCart('Tabi Huila')">
+        <div class="product-img cauca" style="background:linear-gradient(135deg,#D5DDCA 0%,#A8BA96 100%)">
+          ☕
+        </div>
+        <div class="product-body">
+          <p class="product-region">Huila · Acevedo</p>
+          <h3 class="product-name">Tabi Huila</h3>
+          <p class="product-desc">Variedad Tabi, cruce colombiano de Timor, Typica y Bourbon. Proceso honey. Cuerpo pleno con dulzura prolongada y acidez brillante.</p>
+          <div class="product-tags">
+            <span class="ptag">Melocotón</span>
+            <span class="ptag">Maracuyá</span>
+            <span class="ptag">Caña</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">$32.000 <span>/ 250g</span></div>
+            <button class="btn-cart">+ Carrito</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESO ── -->
+<section id="proceso">
+  <div class="section-inner">
+    <p class="section-label">De la finca a tu taza</p>
+    <h2 class="section-title">Nuestro proceso</h2>
+    <p class="section-sub">Controlamos cada paso para garantizar que el café que recibes sea exactamente el que la finca produjo.</p>
+    <div class="proceso-grid">
+      <div class="proceso-step" data-num="01">
+        <div class="proceso-icon">🌱</div>
+        <div class="proceso-name">Selección en origen</div>
+        <div class="proceso-desc">Visitamos cada finca y seleccionamos lotes específicos por bloque de cosecha, altitud y variedad. Solo los mejores pasan.</div>
+      </div>
+      <div class="proceso-step" data-num="02">
+        <div class="proceso-icon">🍒</div>
+        <div class="proceso-name">Cosecha selectiva</div>
+        <div class="proceso-desc">Únicamente granos en su punto exacto de madurez cereza. Ningún grano verde o sobremadurado entra en nuestros lotes.</div>
+      </div>
+      <div class="proceso-step" data-num="03">
+        <div class="proceso-icon">💧</div>
+        <div class="proceso-name">Proceso cuidadoso</div>
+        <div class="proceso-desc">Lavado, natural o honey según la variedad. Fermentaciones controladas que potencian el perfil único de cada microlote.</div>
+      </div>
+      <div class="proceso-step" data-num="04">
+        <div class="proceso-icon">☀️</div>
+        <div class="proceso-name">Secado en cama africana</div>
+        <div class="proceso-desc">Secado lento y uniforme al sol en camas elevadas. Monitoreamos la humedad hasta alcanzar el 11% ideal.</div>
+      </div>
+      <div class="proceso-step" data-num="05">
+        <div class="proceso-icon">🏺</div>
+        <div class="proceso-name">Trilla y selección</div>
+        <div class="proceso-desc">Trilla artesanal y selección electrónica por color y densidad. Eliminamos cualquier grano defectuoso antes del tueste.</div>
+      </div>
+      <div class="proceso-step" data-num="06">
+        <div class="proceso-icon">🔥</div>
+        <div class="proceso-name">Tueste artesanal</div>
+        <div class="proceso-desc">Tueste por encargo en nuestro tostador en Bogotá. Cada perfil de tueste diseñado para resaltar las características de la variedad.</div>
+      </div>
+      <div class="proceso-step" data-num="07">
+        <div class="proceso-icon">📦</div>
+        <div class="proceso-name">Empaque hermético</div>
+        <div class="proceso-desc">Bolsa con válvula desgasificadora y sellado hermético en menos de 48 horas post-tueste. Frescura garantizada.</div>
+      </div>
+      <div class="proceso-step" data-num="08">
+        <div class="proceso-icon">🚚</div>
+        <div class="proceso-name">Envío directo</div>
+        <div class="proceso-desc">Despacho en 1–3 días hábiles a todo Colombia. Rastreo en tiempo real y empaque sostenible con materiales reciclables.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINCAS ── -->
+<section id="fincas">
+  <div class="section-inner">
+    <p class="section-label" style="color:var(--amber-light)">Nuestros aliados</p>
+    <h2 class="section-title">Las fincas</h2>
+    <p class="section-sub">Trabajamos directamente con productores que comparten nuestra visión de calidad, sostenibilidad y equidad.</p>
+    <div class="fincas-grid">
+      <div class="finca-card">
+        <div class="finca-loc">Nariño · La Unión</div>
+        <div class="finca-name">Finca El Paraíso</div>
+        <div class="finca-desc">Familia Benavides. Cinco generaciones cultivando café en las laderas del macizo colombiano. Pioneros en fermentaciones especiales en el departamento.</div>
+        <div class="finca-data">
+          <div class="finca-datum">
+            <div class="fd-val">1.950 m</div>
+            <div class="fd-key">Altitud</div>
+          </div>
+          <div class="finca-datum">
+            <div class="fd-val">Geisha · Caturra</div>
+            <div class="fd-key">Variedades</div>
+          </div>
+          <div class="finca-datum">
+            <div class="fd-val">Lavado · Anaeróbico</div>
+            <div class="fd-key">Proceso</div>
+          </div>
+        </div>
+      </div>
+      <div class="finca-card">
+        <div class="finca-loc">Huila · Pitalito</div>
+        <div class="finca-name">Finca La Esperanza</div>
+        <div class="finca-desc">Don Hernando Medina y sus hijos. Una finca certificada orgánica que emplea a 14 familias de la vereda y ha ganado Cup of Excellence dos veces.</div>
+        <div class="finca-data">
+          <div class="finca-datum">
+            <div class="fd-val">1.720 m</div>
+            <div class="fd-key">Altitud</div>
+          </div>
+          <div class="finca-datum">
+            <div class="fd-val">Caturra · Tabi</div>
+            <div class="fd-key">Variedades</div>
+          </div>
+          <div class="finca-datum">
+            <div class="fd-val">Natural · Honey</div>
+            <div class="fd-key">Proceso</div>
+          </div>
+        </div>
+      </div>
+      <div class="finca-card">
+        <div class="finca-loc">Cauca · Popayán</div>
+        <div class="finca-name">Finca Puracé</div>
+        <div class="finca-desc">Cooperativa de 8 familias afrocolombianas en las faldas del volcán Puracé. Un proyecto de restauración ecosistémica y caficultura regenerativa.</div>
+        <div class="finca-data">
+          <div class="finca-datum">
+            <div class="fd-val">1.850 m</div>
+            <div class="fd-key">Altitud</div>
+          </div>
+          <div class="finca-datum">
+            <div class="fd-val">Castillo · Pink Bourbon</div>
+            <div class="fd-key">Variedades</div>
+          </div>
+          <div class="finca-datum">
+            <div class="fd-val">Semilávado</div>
+            <div class="fd-key">Proceso</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUSCRIPCIÓN ── -->
+<section id="suscripcion">
+  <div class="section-inner">
+    <p class="section-label">Café fresco cada mes</p>
+    <h2 class="section-title">Plan de suscripción</h2>
+    <p class="section-sub">Recibe café recién tostado con descuento, curado especialmente para tu suscripción. Pausa o cancela cuando quieras.</p>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-name">Explorador</div>
+        <div class="plan-price">$35.000</div>
+        <div class="plan-sub">por mes · 250g mensuales</div>
+        <ul class="plan-features">
+          <li class="plan-feature">1 café de 250g al mes</li>
+          <li class="plan-feature">Rotación de origen</li>
+          <li class="plan-feature">Tarjeta de trazabilidad</li>
+          <li class="plan-feature">Envío gratuito</li>
+          <li class="plan-feature">10% de descuento en tienda</li>
+        </ul>
+        <button class="btn-plan light" onclick="addCart('Suscripción Explorador')">Comenzar</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-popular">Más popular</div>
+        <div class="plan-name">Barista</div>
+        <div class="plan-price">$62.000</div>
+        <div class="plan-sub">por mes · 500g mensuales</div>
+        <ul class="plan-features">
+          <li class="plan-feature">2 cafés de 250g al mes</li>
+          <li class="plan-feature">Selección curada por origen</li>
+          <li class="plan-feature">Notas de cata detalladas</li>
+          <li class="plan-feature">Envío prioritario gratis</li>
+          <li class="plan-feature">15% de descuento en tienda</li>
+          <li class="plan-feature">Acceso a lotes exclusivos</li>
+        </ul>
+        <button class="btn-plan dark" onclick="addCart('Suscripción Barista')">Suscribirme</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Coleccionista</div>
+        <div class="plan-price">$110.000</div>
+        <div class="plan-sub">por mes · 1kg mensuales</div>
+        <ul class="plan-features">
+          <li class="plan-feature">4 cafés de 250g al mes</li>
+          <li class="plan-feature">Microlotes únicos y raros</li>
+          <li class="plan-feature">Sesión virtual de cata</li>
+          <li class="plan-feature">Envío express incluido</li>
+          <li class="plan-feature">20% de descuento en tienda</li>
+          <li class="plan-feature">Llamada con el productor</li>
+        </ul>
+        <button class="btn-plan light" onclick="addCart('Suscripción Coleccionista')">Comenzar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIOS ── -->
+<section id="testimonios">
+  <div class="section-inner">
+    <p class="section-label">Lo que dicen</p>
+    <h2 class="section-title">Nuestros clientes</h2>
+    <p class="section-sub">Personas que ya descubrieron la diferencia entre un café común y uno con historia.</p>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"El Geisha de Nariño cambió completamente mi forma de entender el café. Nunca había probado algo tan frutal y complejo en una taza."</p>
+        <div class="test-author"><strong>Valentina Morales</strong> · Bogotá · Suscriptora Barista</div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"La trazabilidad es increíble. Saber exactamente de qué finca, qué altitud y qué proceso tiene mi café le da un valor completamente distinto."</p>
+        <div class="test-author"><strong>Andrés Castillo</strong> · Medellín · Suscriptor Coleccionista</div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"Tengo mi cafetería en Cali y Café Origen es mi proveedor de microlotes. Mis clientes preguntan específicamente por el café de Cauca que les sirvo."</p>
+        <div class="test-author"><strong>Marcela Ríos</strong> · Cali · Cafetería El Grano</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACTO ── -->
+<section id="contacto">
+  <div class="section-inner">
+    <p class="section-label">Hablemos</p>
+    <h2 class="section-title">Contacto</h2>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h3>¿Tienes preguntas?<br>Estamos aquí.</h3>
+        <p>Escríbenos para pedidos al por mayor, alianzas con cafeterías, consultas sobre nuestras fincas o simplemente para hablar de café.</p>
+        <div class="contact-detail">
+          <div class="cd-item">
+            <span class="cd-icon">📍</span>
+            <span class="cd-text">Bogotá, Colombia<br>Envíos a todo el país</span>
+          </div>
+          <div class="cd-item">
+            <span class="cd-icon">✉️</span>
+            <span class="cd-text"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a3cbcccfc2e3c0c2c5c6ccd1cac4c6cd8dc0cc">[email&#160;protected]</a></span>
+          </div>
+          <div class="cd-item">
+            <span class="cd-icon">📱</span>
+            <span class="cd-text">+57 310 000 0000<br>Lun – Vie · 8am – 6pm</span>
+          </div>
+          <div class="cd-item">
+            <span class="cd-icon">🌐</span>
+            <span class="cd-text">@cafeorigen en Instagram y WhatsApp</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" placeholder="Tu nombre">
+            </div>
+            <div class="form-group">
+              <label>Ciudad</label>
+              <input type="text" placeholder="Ciudad de envío">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" placeholder="tu@correo.com">
+          </div>
+          <div class="form-group">
+            <label>¿Qué te interesa?</label>
+            <select>
+              <option value="">Selecciona una opción</option>
+              <option>Compra de productos</option>
+              <option>Suscripción mensual</option>
+              <option>Pedido mayorista / cafetería</option>
+              <option>Alianza con nuestra finca</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensaje</label>
+            <textarea placeholder="Cuéntanos qué necesitas…"></textarea>
+          </div>
+          <button class="btn-submit" onclick="submitForm()">Enviar mensaje</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo">Café <span>Origen</span></span>
+      <p>Café artesanal colombiano con trazabilidad total. De la finca a tu taza, con comercio justo y respeto por el territorio.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Productos</h4>
+      <ul>
+        <li><a href="#productos">Geisha Nariño</a></li>
+        <li><a href="#productos">Caturra Huila</a></li>
+        <li><a href="#productos">Castillo Cauca</a></li>
+        <li><a href="#productos">Pink Bourbon</a></li>
+        <li><a href="#productos">Blend Origen</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Nosotros</h4>
+      <ul>
+        <li><a href="#proceso">Nuestro proceso</a></li>
+        <li><a href="#fincas">Las fincas</a></li>
+        <li><a href="#suscripcion">Suscripción</a></li>
+        <li><a href="#testimonios">Clientes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Información</h4>
+      <ul>
+        <li><a href="#">Política de envíos</a></li>
+        <li><a href="#">Devoluciones</a></li>
+        <li><a href="#">Política de privacidad</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+        <li><a href="#">Mayoristas</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Café Origen · Hecho con ♥ en Colombia</span>
+    <span>Comercio justo · Trazabilidad total · Café de especialidad</span>
+  </div>
+</footer>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast">✓ Producto agregado al carrito</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Add to cart
+  function addCart(name) {
+    const t = document.getElementById('toast');
+    t.textContent = '✓ ' + name + ' agregado al carrito';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // Contact form
+  function submitForm() {
+    const t = document.getElementById('toast');
+    t.textContent = '✓ Mensaje enviado. Te contactaremos pronto.';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .proceso-step, .finca-card, .plan-car
